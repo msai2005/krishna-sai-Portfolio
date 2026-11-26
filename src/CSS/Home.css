@@ -1,0 +1,312 @@
+.home-section {
+
+  min-height: 100vh;
+
+  width: 100%;
+  overflow-x: clip;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 3rem;
+
+  align-items: center;
+
+  padding: 3rem 2rem 1rem;
+
+  background: radial-gradient(circle at 30% 30%, rgba(0,255,200,0.08), transparent 80%);
+
+  color: #fff;
+
+}
+
+.home-top {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-evenly;
+
+  width: 100%;
+
+  max-width: 1250px;
+
+  flex-wrap: wrap;
+
+  gap: 2rem;
+
+}
+
+/* Photo */
+
+.photo-container {
+  position: relative;
+  flex: 0 0 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.photo-ring {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  opacity: 0.3;
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 300px;
+  height: 300px;
+  box-shadow: 0 0 45px rgba(0,255,200,0.25);
+  border: 3px solid var(--accent);
+  z-index: 1;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Info Section */
+
+.home-info {
+  flex: 1;
+  min-width: 360px;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-title {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.home-name {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200%;
+  display: inline-block;
+}
+
+/* Typing Effect */
+
+.typing-effect {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.4rem;
+  max-width: 95%;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.15em solid var(--accent);
+
+  animation:
+    typing 3.5s steps(40, end) forwards,
+    hideCursor 0s 3.5s forwards;
+}
+
+/* Profession Tags */
+
+.profession-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+.profession-tag {
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  cursor: default;
+  background: rgba(255,255,255,0.05);
+}
+
+/* Info Cards */
+
+.info-cards {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.info-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 12px 18px;
+  min-width: 180px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,255,200,0.08);
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Typing Animation */
+
+@keyframes typing {
+
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+
+}
+
+/* Remove Cursor After Typing */
+
+@keyframes hideCursor {
+
+  to {
+    border-right-color: transparent;
+  }
+
+}
+
+@media (max-width: 900px) {
+  .home-section {
+    justify-content: flex-start;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .home-top {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  .photo-container {
+    flex: 0 1 auto;
+    width: min(100%, 340px);
+  }
+
+  .photo-ring {
+    width: clamp(250px, 42vw, 310px);
+    height: clamp(250px, 42vw, 310px);
+  }
+
+  .photo-frame {
+    width: clamp(220px, 38vw, 280px);
+    height: clamp(220px, 38vw, 280px);
+  }
+
+  .home-info {
+    flex: initial;
+    width: min(100%, 700px);
+    min-width: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-title {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+  }
+
+  .typing-effect {
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-right: 0;
+    animation: none;
+  }
+
+  .profession-tags,
+  .info-cards {
+    justify-content: center;
+  }
+
+  .info-cards {
+    width: 100%;
+  }
+
+  .info-card {
+    flex: 1 1 190px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-section {
+    gap: 1.5rem;
+    padding: 1.75rem 1rem;
+  }
+
+  .home-top {
+    gap: 1.25rem;
+  }
+
+  .photo-container {
+    max-width: 280px;
+  }
+
+  .photo-ring {
+    width: min(76vw, 260px);
+    height: min(76vw, 260px);
+  }
+
+  .photo-frame {
+    width: min(68vw, 230px);
+    height: min(68vw, 230px);
+  }
+
+  .home-title {
+    font-size: clamp(1.8rem, 9vw, 2.35rem);
+  }
+
+  .typing-effect {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .profession-tags {
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .profession-tag {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: 420px;
+  }
+
+  .info-card {
+    width: 100%;
+    padding: 11px 14px;
+    overflow-wrap: anywhere;
+  }
+}
